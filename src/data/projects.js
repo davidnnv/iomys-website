@@ -16,6 +16,18 @@ export const PROJECTS = [
     },
   },
   {
+    id: 'roster',
+    name: 'Roster',
+    cover: '/images/work/roster.webp',
+    bg: '#111315',
+    url: 'https://roster-mk.onrender.com',
+    type: { mk: 'Custom апликација · Веб-страница', en: 'Custom app · Website' },
+    desc: {
+      mk: 'Софтвер за теретани: членови и членарини, влез со QR код, ормарчиња и каса, апликација за членовите и веб-страница за продажба.',
+      en: 'Gym management software: members and memberships, QR check-in, lockers and till, a member app and a sales website.',
+    },
+  },
+  {
     id: 'zelenika',
     name: 'Zelenika Beer Garden',
     cover: '/images/work/zelenika.webp',
