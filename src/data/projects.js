@@ -28,6 +28,18 @@ export const PROJECTS = [
     },
   },
   {
+    id: 'sole-district',
+    name: 'SOLE DISTRICT',
+    cover: '/images/work/sole-district.webp',
+    bg: '#0C0C0C',
+    url: 'https://sole-district-mk.onrender.com',
+    type: { mk: 'Онлајн продавница', en: 'Online store' },
+    desc: {
+      mk: 'Продавница за патики: Nike, Jordan и New Balance по нарачка, филтри по бренд и големина, кошничка и нарачка во неколку чекори.',
+      en: 'A sneaker store: Nike, Jordan and New Balance by preorder, filters by brand and size, a cart and checkout in a few steps.',
+    },
+  },
+  {
     id: 'zelenika',
     name: 'Zelenika Beer Garden',
     cover: '/images/work/zelenika.webp',
