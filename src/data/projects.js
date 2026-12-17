@@ -16,6 +16,18 @@ export const PROJECTS = [
     },
   },
   {
+    id: 'jorgos',
+    name: 'Jorgos Mitropetros',
+    cover: '/images/work/jorgos.webp',
+    bg: '#0E0B0C',
+    url: 'https://jorgos-mitropetros.onrender.com',
+    type: { mk: 'Веб-страница · DJ', en: 'Website · DJ' },
+    desc: {
+      mk: 'Официјален сајт за DJ и продуцент: 3D винил плоча што реагира на звук, сетови во живо, музички плеер, хронологија на настапи и форма за букинг.',
+      en: 'Official site for a DJ and producer: a 3D vinyl record that reacts to sound, live sets, a music player, a timeline of shows and a booking form.',
+    },
+  },
+  {
     id: 'roster',
     name: 'Roster',
     cover: '/images/work/roster.webp',
