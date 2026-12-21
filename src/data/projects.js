@@ -82,7 +82,7 @@ export const PROJECTS = [
     nameEn: 'Zalak',
     cover: '/images/work/zalak.webp',
     bg: '#D9E6DC',
-    url: 'https://davidnnv.github.io/food-tracker-app/',
+    url: 'https://zalak.iomys.mk',
     type: { mk: 'Веб апликација', en: 'Web App' },
     desc: {
       mk: 'Дневник за исхрана: калории и макроа, вода, тежина и неделни анализи, на македонски и англиски.',
@@ -90,23 +90,11 @@ export const PROJECTS = [
     },
   },
   {
-    id: 'rebellion-mk',
-    name: 'REBELLION MK',
-    cover: '/images/work/rebellion-mk.webp',
-    bg: '#E7E3DD',
-    url: 'https://davidnnv.github.io/',
-    type: { mk: 'Веб апликација · Онлајн продавница', en: 'Web App · Online store' },
-    desc: {
-      mk: 'Онлајн продавница за патики со каталог, филтри, кошничка и нарачка.',
-      en: 'An online sneaker store with a catalogue, filters, cart and checkout.',
-    },
-  },
-  {
     id: 'set-union',
     name: 'SET-UNION',
     cover: '/images/work/set-union.webp',
     bg: '#E2DFD6',
-    url: 'https://davidnnv.github.io/set-union/',
+    url: 'https://set-union.iomys.mk',
     type: { mk: 'Бизнис веб-страница', en: 'Business Website' },
     desc: {
       mk: 'Нов двојазичен сајт за застапник на индустриски бои и лакови од Скопје.',
@@ -118,7 +106,7 @@ export const PROJECTS = [
     name: 'Hair Studio MAGIC',
     cover: '/images/work/hair-studio-magic.webp',
     bg: '#1B1712',
-    url: 'https://davidnnv.github.io/hair-studio-magic/',
+    url: 'https://magic.iomys.mk',
     type: { mk: 'Бизнис веб-страница', en: 'Business Website' },
     desc: {
       mk: 'Сајт за студио за фризури, боење и шминка во Струмица, со портфолио и закажување термин.',
