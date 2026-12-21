@@ -7,7 +7,7 @@ export const PROJECTS = [
     id: 'mama-baby',
     name: 'MAMA & BABY',
     cover: '/images/work/mama-baby.webp',
-    bg: '#F5D9E2',
+    bg: '#FBE6EA',
     url: 'https://mama-baby.onrender.com',
     type: { mk: 'Мобилна апликација', en: 'Mobile App' },
     desc: {
@@ -19,7 +19,7 @@ export const PROJECTS = [
     id: 'jorgos',
     name: 'Jorgos Mitropetros',
     cover: '/images/work/jorgos.webp',
-    bg: '#0E0B0C',
+    bg: '#0B0809',
     url: 'https://jorgos-mitropetros.onrender.com',
     type: { mk: 'Веб-страница · DJ', en: 'Website · DJ' },
     desc: {
@@ -31,7 +31,7 @@ export const PROJECTS = [
     id: 'roster',
     name: 'Roster',
     cover: '/images/work/roster.webp',
-    bg: '#111315',
+    bg: '#0E0E10',
     url: 'https://roster-mk.onrender.com',
     type: { mk: 'Custom апликација · Веб-страница', en: 'Custom app · Website' },
     desc: {
@@ -43,7 +43,7 @@ export const PROJECTS = [
     id: 'sole-district',
     name: 'SOLE DISTRICT',
     cover: '/images/work/sole-district.webp',
-    bg: '#0C0C0C',
+    bg: '#0A0A0A',
     url: 'https://sole-district-mk.onrender.com',
     type: { mk: 'Онлајн продавница', en: 'Online store' },
     desc: {
@@ -55,7 +55,7 @@ export const PROJECTS = [
     id: 'zelenika',
     name: 'Zelenika Beer Garden',
     cover: '/images/work/zelenika.webp',
-    bg: '#0A0C0B',
+    bg: '#04120A',
     url: 'https://zelenika.onrender.com',
     type: { mk: 'Веб апликација · Резервации', en: 'Web App · Table bookings' },
     desc: {
@@ -68,7 +68,7 @@ export const PROJECTS = [
     name: 'Мое Милениче',
     nameEn: 'Moe Milenice',
     cover: '/images/work/moe-milenice.webp',
-    bg: '#DCE8E2',
+    bg: '#F7F1E6',
     url: 'https://moe-milenice.onrender.com',
     type: { mk: 'Веб апликација · Онлајн закажување', en: 'Web App · Online booking' },
     desc: {
@@ -81,7 +81,7 @@ export const PROJECTS = [
     name: 'Залак',
     nameEn: 'Zalak',
     cover: '/images/work/zalak.webp',
-    bg: '#D9E6DC',
+    bg: '#E2EEE5',
     url: 'https://zalak.iomys.mk',
     type: { mk: 'Веб апликација', en: 'Web App' },
     desc: {
@@ -93,7 +93,7 @@ export const PROJECTS = [
     id: 'set-union',
     name: 'SET-UNION',
     cover: '/images/work/set-union.webp',
-    bg: '#E2DFD6',
+    bg: '#EEEBE4',
     url: 'https://set-union.iomys.mk',
     type: { mk: 'Бизнис веб-страница', en: 'Business Website' },
     desc: {
@@ -105,7 +105,7 @@ export const PROJECTS = [
     id: 'hair-studio-magic',
     name: 'Hair Studio MAGIC',
     cover: '/images/work/hair-studio-magic.webp',
-    bg: '#1B1712',
+    bg: '#0B0A08',
     url: 'https://magic.iomys.mk',
     type: { mk: 'Бизнис веб-страница', en: 'Business Website' },
     desc: {
