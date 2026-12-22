@@ -9,6 +9,8 @@ const PLATFORMS = [
   { id: 'github', name: 'GitHub', w: 124, s: 0.9 },
   { id: 'neon', name: 'Neon', w: 425, s: 0.72 },
   { id: 'threejs', name: 'three.js', w: 119, s: 0.86, label: 'three.js' },
+  // Render: name only, in our type (no official logo kit to use).
+  { id: 'render', name: 'Render', label: 'Render', textOnly: true },
 ];
 const ROW = [0, 1, 2].flatMap((rep) => PLATFORMS.map((p) => ({ ...p, key: `${rep}-${p.id}` })));
 
@@ -42,10 +44,12 @@ export default function Where() {
         {ROW.map((p) => (
           <span className="mq-item" key={p.key}>
             <span className="mq-brand">
-              <span
-                className="mq-logo"
-                style={{ '--src': `url(/images/platforms/${p.id}.png)`, '--ar': p.w / 120, '--s': p.s }}
-              />
+              {!p.textOnly && (
+                <span
+                  className="mq-logo"
+                  style={{ '--src': `url(/images/platforms/${p.id}.png)`, '--ar': p.w / 120, '--s': p.s }}
+                />
+              )}
               {p.label && <span className="mq-brand__name">{p.label}</span>}
             </span>
             <span className="dot" />
