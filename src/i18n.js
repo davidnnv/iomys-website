@@ -99,7 +99,7 @@ export const translations = {
         { q: 'Колку се безбедни вашите апликации?', a: 'Безбедноста ја градиме од првиот ден, не ја додаваме на крај. Лозинките никогаш не се чуваат како текст: се хешираат, па ниту ние ниту некој друг не може да ги прочита. Секоја врска оди преку HTTPS. Во базата поставуваме правила на ниво на секој ред (Row Level Security), па секој корисник ги гледа само своите податоци, а админ функциите се достапни само на админите. Тајните клучеви никогаш не стојат во прелистувачот, а важните операции (резервации, плаќања, промени) се проверуваат на серверот. Користиме проверени сервиси за најава и бази, наместо сопствени решенија, и редовно ги ажурираме.' },
         { q: 'Дали ќе можам сам да ја менувам содржината?', a: 'Ако ви треба, правиме админ панел во кој сами менувате цени, услуги, термини или објави, без да пишувате код.' },
         { q: 'Што се случува по лансирањето?', a: 'Не исчезнуваме. Нудиме одржување, ажурирања, нови функции и бекапи, по договор месечно или по потреба.' },
-        { q: 'Дали работите со клиенти надвор од Македонија?', a: 'Да. Базирани сме во Скопје, а работиме и со клиенти од регионот, од цела Европа и од Америка, на пример со теретани во Хрватска и во Америка.' },
+        { q: 'Дали работите со клиенти надвор од Македонија?', a: 'Да. Базирани сме во Скопје, а работиме и со клиенти од регионот, Европа и Америка. На пример, правиме системи за теретани во Хрватска и во САД.' },
       ],
     },
 
@@ -236,7 +236,7 @@ export const translations = {
         { q: 'How secure are your apps?', a: 'We build security in from day one instead of adding it at the end. Passwords are never stored as text: they are hashed, so neither we nor anyone else can read them. Every connection runs over HTTPS. In the database we set row-level rules (Row Level Security), so each user sees only their own data and admin features are open only to admins. Secret keys never sit in the browser, and important actions (bookings, payments, changes) are checked on the server. We use proven services for sign-in and databases instead of home-made ones, and keep them up to date.' },
         { q: 'Will I be able to edit the content myself?', a: 'If you need it, we build an admin panel where you change prices, services, bookings or posts yourself, without writing code.' },
         { q: 'What happens after launch?', a: 'We don’t disappear. We offer maintenance, updates, new features and backups, monthly or as needed.' },
-        { q: 'Do you work with clients outside North Macedonia?', a: 'Yes. We’re based in Skopje and work with clients across the region, Europe and the United States, for example gyms in Croatia and the United States.' },
+        { q: 'Do you work with clients outside North Macedonia?', a: 'Yes. We’re based in Skopje and work with clients across the region, Europe and America. For example, we build systems for gyms in Croatia and the US.' },
       ],
     },
 
