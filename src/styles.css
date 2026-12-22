@@ -1660,3 +1660,27 @@ a:focus-visible .roll__char {
   clip: rect(0 0 0 0);
   white-space: nowrap;
 }
+
+.mq-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28em;
+}
+.mq-brand__name {
+  font-size: 0.5em;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.marquee--platforms {
+  --logo-ink: #fff;
+}
+[data-theme='light'] .marquee--platforms {
+  --logo-ink: #000;
+}
+.marquee--platforms .mq-logo {
+  background: var(--logo-ink);
+  opacity: 1;
+}
+.marquee--platforms .mq-brand__name {
+  color: var(--logo-ink);
+}

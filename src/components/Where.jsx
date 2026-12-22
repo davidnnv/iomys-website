@@ -1,13 +1,16 @@
 import { useSite } from '../SiteContext';
 import Marquee from './Marquee';
 
-// Official monochrome logos (Supabase and Neon brand assets), used as masks so
-// they take the text colour of the current theme. Repeated to fill the ticker.
+// Official one-colour logos, shown in pure white (dark theme) or black (light
+// theme): Supabase and Neon brand assets, the GitHub mark, and the three.js icon
+// from its repository (MIT) next to its name. Repeated to fill the ticker.
 const PLATFORMS = [
   { id: 'supabase', name: 'Supabase', w: 621, s: 0.62 },
+  { id: 'github', name: 'GitHub', w: 124, s: 0.9 },
   { id: 'neon', name: 'Neon', w: 425, s: 0.72 },
+  { id: 'threejs', name: 'three.js', w: 119, s: 0.86, label: 'three.js' },
 ];
-const ROW = [0, 1, 2, 3].flatMap((rep) => PLATFORMS.map((p) => ({ ...p, key: `${rep}-${p.id}` })));
+const ROW = [0, 1, 2].flatMap((rep) => PLATFORMS.map((p) => ({ ...p, key: `${rep}-${p.id}` })));
 
 export default function Where() {
   const { t } = useSite();
@@ -35,13 +38,16 @@ export default function Where() {
           <li key={p.id}>{p.name}</li>
         ))}
       </ul>
-      <Marquee className="marquee--big marquee--logos bordered" speed={45} reverse>
+      <Marquee className="marquee--big marquee--logos marquee--platforms bordered" speed={45} reverse>
         {ROW.map((p) => (
           <span className="mq-item" key={p.key}>
-            <span
-              className="mq-logo"
-              style={{ '--src': `url(/images/platforms/${p.id}.png)`, '--ar': p.w / 120, '--s': p.s }}
-            />
+            <span className="mq-brand">
+              <span
+                className="mq-logo"
+                style={{ '--src': `url(/images/platforms/${p.id}.png)`, '--ar': p.w / 120, '--s': p.s }}
+              />
+              {p.label && <span className="mq-brand__name">{p.label}</span>}
+            </span>
             <span className="dot" />
           </span>
         ))}
