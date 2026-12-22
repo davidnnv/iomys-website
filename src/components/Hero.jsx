@@ -52,6 +52,16 @@ export default function Hero() {
           ease: 'none',
           scrollTrigger: { trigger: ref.current, start: 'top top', end: 'bottom top', scrub: true },
         });
+        // Zoom in while scrolling down, out while scrolling back up.
+        gsap.fromTo(
+          img,
+          { scale: 0.8 },
+          {
+            scale: 1.2,
+            ease: 'none',
+            scrollTrigger: { trigger: img, start: 'top bottom', end: 'bottom top', scrub: 0.4 },
+          }
+        );
       });
     },
     { scope: ref, dependencies: [theme], revertOnUpdate: true }

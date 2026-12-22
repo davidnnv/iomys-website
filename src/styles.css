@@ -493,9 +493,13 @@ a:focus-visible .roll__char {
   object-fit: cover;
 }
 .hero__img.is-padded {
-  padding: 9%;
+  display: grid;
+  place-items: center;
 }
+/* % padding is measured from the hero's width, so size the art instead */
 .hero__img.is-padded img {
+  width: 84%;
+  height: 84%;
   object-fit: contain;
 }
 .hero__img.has-border {
@@ -503,10 +507,10 @@ a:focus-visible .roll__char {
 }
 .hi1 { top: 700px; left: 3%; width: 300px; aspect-ratio: 4 / 5; }
 .hi2 { top: 900px; right: 5%; width: 400px; aspect-ratio: 4 / 3; }
-.hi3 { top: 1250px; left: 32%; width: 270px; aspect-ratio: 1; }
+.hi3 { top: 1250px; left: 27%; width: 380px; aspect-ratio: 1; }
 .hi4 { top: 1480px; right: 20%; width: 320px; aspect-ratio: 4 / 3; }
 .hi5 { top: 1800px; left: 6%; width: 420px; aspect-ratio: 4 / 3; }
-.hi6 { top: 2000px; right: 3%; width: 280px; aspect-ratio: 1; }
+.hi6 { top: 2000px; right: 3%; width: 380px; aspect-ratio: 1; }
 
 .hero__after {
   padding-bottom: 100px;
@@ -1274,10 +1278,10 @@ a:focus-visible .roll__char {
   }
   .hi1 { top: 560px; left: 4%; width: 150px; }
   .hi2 { top: 720px; right: 4%; width: 190px; }
-  .hi3 { top: 960px; left: 28%; width: 140px; }
+  .hi3 { top: 960px; left: 24%; width: 180px; }
   .hi4 { top: 1120px; right: 6%; width: 170px; }
   .hi5 { top: 1330px; left: 4%; width: 200px; }
-  .hi6 { top: 1480px; right: 4%; width: 130px; }
+  .hi6 { top: 1480px; right: 4%; width: 180px; }
 
   .work__grid {
     grid-template-columns: minmax(0, 1fr);
