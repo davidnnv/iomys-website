@@ -7,7 +7,7 @@ export const translations = {
     a11y: { lang: 'Switch language to English', theme: 'Промени тема', menu: 'Мени', close: 'Затвори мени' },
 
     hero: {
-      eyebrow: 'Работилница за софтвер — Скопје',
+      eyebrow: 'Работилница за софтвер низ целиот свет',
       lines: ['IOMYS е работилница за софтвер', 'што гради *дигитални производи*', 'за модерни бизниси.'],
       sub: 'Развиваме мобилни апликации, веб апликации, бизнис веб-страници и landing страници — брзи, сигурни и изградени да растат заедно со вашиот бизнис.',
       scroll: 'Скролај надолу',
@@ -138,7 +138,7 @@ export const translations = {
     a11y: { lang: 'Префрли на македонски', theme: 'Switch theme', menu: 'Menu', close: 'Close menu' },
 
     hero: {
-      eyebrow: 'Software Workshop — Skopje',
+      eyebrow: 'Software Workshop across the globe',
       lines: ['IOMYS is a software workshop', 'building *digital products*', 'for modern businesses.'],
       sub: 'We build mobile apps, web apps, business websites and landing pages — fast, reliable and built to grow with your business.',
       scroll: 'Scroll to explore',

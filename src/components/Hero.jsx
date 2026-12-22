@@ -74,7 +74,10 @@ export default function Hero() {
           <span className="hero__mark hero__fade" aria-hidden="true">
             <Logo variant="mark" size="100%" />
           </span>
-          <p className="eyebrow hero__fade">{t.hero.eyebrow}</p>
+          <p className="eyebrow hero__fade hero__eyebrow">
+            {t.hero.eyebrow}
+            <img src="/images/globe.webp" alt="" className="hero__globe invert-light spin" width="18" height="18" />
+          </p>
           <h1 className="hero__title">
             {t.hero.lines.map((line, i) => (
               <span className="hero__line" key={`${lang}-${i}`}>

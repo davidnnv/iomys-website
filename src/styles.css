@@ -2033,3 +2033,17 @@ a:focus-visible .roll__char {
     padding: 28px;
   }
 }
+
+/* hero eyebrow: our globe as a small emoji-sized mark */
+.hero__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+}
+.hero__globe {
+  width: 1.9em;
+  height: 1.9em;
+  object-fit: contain;
+  border-radius: 50%;
+  flex: none;
+}
