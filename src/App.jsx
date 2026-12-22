@@ -11,6 +11,7 @@ import Fig from './components/Fig';
 import Services from './components/Services';
 import Pricing from './components/Pricing';
 import Process from './components/Process';
+import Faq from './components/Faq';
 import Where from './components/Where';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
@@ -37,6 +38,7 @@ export default function App() {
         <Services />
         <Pricing />
         <Process />
+        <Faq />
         <Where />
         <Contact />
       </main>

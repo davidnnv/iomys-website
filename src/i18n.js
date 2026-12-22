@@ -79,6 +79,23 @@ export const translations = {
       ],
     },
 
+    faq: {
+      label: 'Прашања',
+      title: 'Најчести *прашања*',
+      sub: 'Не го најдовте одговорот? Пишете ни и ќе ви одговориме во рок од еден работен ден.',
+      items: [
+        { q: 'Колку чини изработка на веб-страница или апликација?', a: 'Едноставна веб-страница чини 200 €, бизнис веб-страница 250 €, апликација од 500 €, а custom софтверски програм од 980 €. Конечната цена зависи од обемот, па по кратка средба ви праќаме точна понуда, без обврска.' },
+        { q: 'Колку време трае изработката?', a: 'Веб-страница или landing страница обично е готова за 1 до 2 недели, бизнис веб-страница за 2 до 4 недели, а апликациите и софтверот по мерка за 1 до 3 месеци. Точниот рок го пишуваме во понудата.' },
+        { q: 'Што ми треба за да започнеме?', a: 'Доволно е да ни кажете што ви треба и за кого е. Ако имате лого, текстови и фотографии, одлично. Ако немате, ќе ви помогнеме да ги подготвиме.' },
+        { q: 'Дали страницата ќе работи добро на телефон?', a: 'Да. Секој проект го градиме и тестираме за телефон, таблет и компјутер, со брзо вчитување и јасна навигација.' },
+        { q: 'Дали сајтот може да биде на македонски и на англиски?', a: 'Да. Повеќето наши проекти се двојазични, а може да се додадат и други јазици.' },
+        { q: 'Дали се грижите за доменот и хостингот?', a: 'Да. Го поставуваме доменот (.mk, .com или друг), хостингот и SSL сертификатот, а трошоците за нив ви ги кажуваме однапред.' },
+        { q: 'Дали ќе можам сам да ја менувам содржината?', a: 'Ако ви треба, правиме админ панел во кој сами менувате цени, услуги, термини или објави, без да пишувате код.' },
+        { q: 'Што се случува по лансирањето?', a: 'Не исчезнуваме. Нудиме одржување, ажурирања, нови функции и бекапи, по договор месечно или по потреба.' },
+        { q: 'Дали работите со клиенти надвор од Македонија?', a: 'Да. Базирани сме во Скопје, а работиме и со клиенти од регионот и од цела Европа, на пример со теретани во Хрватска.' },
+      ],
+    },
+
     where: {
       label: 'Каде работиме',
       text: 'Базирани сме во Скопје, а работиме со клиенти од целиот свет.',
@@ -189,6 +206,23 @@ export const translations = {
         { title: 'Shaping the design', text: 'Wireframes and interface design, shaped around your brand.' },
         { title: 'Building it right', text: 'Fast, responsive, accessible code, built to last.' },
         { title: 'Launch & grow', text: 'We launch together, then maintain and evolve the product as your business grows.' },
+      ],
+    },
+
+    faq: {
+      label: 'Questions',
+      title: 'Frequently asked *questions*',
+      sub: 'Didn’t find your answer? Write to us and we’ll reply within one working day.',
+      items: [
+        { q: 'How much does a website or an app cost?', a: 'A simple website costs €200, a business website €250, an application from €500 and custom software from €980. The final price depends on the scope, so after a short call we send you an exact quote, with no obligation.' },
+        { q: 'How long does it take?', a: 'A website or landing page is usually ready in 1 to 2 weeks, a business website in 2 to 4 weeks, and custom apps and software in 1 to 3 months. We put the exact timeline in the quote.' },
+        { q: 'What do I need to get started?', a: 'Just tell us what you need and who it is for. If you have a logo, copy and photos, great. If not, we’ll help you prepare them.' },
+        { q: 'Will it work well on phones?', a: 'Yes. We build and test every project for phones, tablets and desktops, with fast loading and clear navigation.' },
+        { q: 'Can the site be in Macedonian and English?', a: 'Yes. Most of our projects are bilingual, and more languages can be added.' },
+        { q: 'Do you take care of the domain and hosting?', a: 'Yes. We set up the domain (.mk, .com or another), the hosting and the SSL certificate, and tell you their costs upfront.' },
+        { q: 'Will I be able to edit the content myself?', a: 'If you need it, we build an admin panel where you change prices, services, bookings or posts yourself, without writing code.' },
+        { q: 'What happens after launch?', a: 'We don’t disappear. We offer maintenance, updates, new features and backups, monthly or as needed.' },
+        { q: 'Do you work with clients outside North Macedonia?', a: 'Yes. We’re based in Skopje and work with clients across the region and Europe, for example gyms in Croatia.' },
       ],
     },
 
