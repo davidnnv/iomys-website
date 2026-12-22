@@ -21,7 +21,9 @@ function store(key, value) {
 
 export function SiteProvider({ children }) {
   const [theme, setTheme] = useState(() => readStored('iomys-theme', 'dark'));
-  const [lang, setLang] = useState(() => readStored('iomys-lang', 'mk'));
+  // English by default. Only a language the visitor picked with the MK/EN
+  // switch is remembered (new key, so older automatic 'mk' values are ignored).
+  const [lang, setLang] = useState(() => readStored('iomys-lang-choice', 'en'));
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -31,7 +33,6 @@ export function SiteProvider({ children }) {
   useEffect(() => {
     document.documentElement.lang = lang;
     document.title = lang === 'mk' ? 'IOMYS — Работилница за софтвер' : 'IOMYS — Software Workshop';
-    store('iomys-lang', lang);
   }, [lang]);
 
   const value = useMemo(
@@ -40,7 +41,12 @@ export function SiteProvider({ children }) {
       lang,
       t: translations[lang],
       toggleTheme: () => setTheme((v) => (v === 'dark' ? 'light' : 'dark')),
-      toggleLang: () => setLang((v) => (v === 'mk' ? 'en' : 'mk')),
+      toggleLang: () =>
+        setLang((v) => {
+          const next = v === 'mk' ? 'en' : 'mk';
+          store('iomys-lang-choice', next);
+          return next;
+        }),
     }),
     [theme, lang]
   );
