@@ -8,8 +8,8 @@ import Logo from './Logo';
 const PREVIEWS = [
   { src: '/images/work/mama-baby.webp', bg: '#F5D9E2' },
   { src: '/images/work/zalak.webp', bg: '#D9E6DC' },
-  { src: '/images/work/set-union.webp', bg: '#E2DFD6' },
   { src: '/images/work/jorgos.webp', bg: '#0B0809' },
+  { src: '/images/work/set-union.webp', bg: '#E2DFD6' },
 ];
 
 /**
