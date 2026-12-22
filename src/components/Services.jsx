@@ -9,7 +9,7 @@ const PREVIEWS = [
   { src: '/images/work/mama-baby.webp', bg: '#F5D9E2' },
   { src: '/images/work/zalak.webp', bg: '#D9E6DC' },
   { src: '/images/work/set-union.webp', bg: '#E2DFD6' },
-  { src: '/images/work/rebellion-mk.webp', bg: '#E7E3DD' },
+  { src: '/images/work/jorgos.webp', bg: '#0B0809' },
 ];
 
 /**
@@ -47,6 +47,9 @@ function ServiceRow({ index, item, preview }) {
         </h3>
       </div>
       <p className="svc__text">{item.text}</p>
+      <div className="svc__thumb" style={{ background: preview.bg }} aria-hidden="true">
+        {preview.logo ? <Logo size={40} /> : <img src={preview.src} alt="" loading="lazy" />}
+      </div>
       <div className={`svc__preview${preview.pad ? ' is-padded' : ''}`} ref={imgRef} style={{ background: preview.bg }} aria-hidden="true">
         {preview.logo ? <Logo size={40} /> : <img src={preview.src} alt="" className={preview.spin ? 'spin' : ''} />}
       </div>

@@ -40,7 +40,7 @@ export default function Footer() {
           <span className="footer__wordmark">
             <Logo size="0.78em" title="IOMYS" />
           </span>
-          <span className="muted small">© {new Date().getFullYear()} IOMYS — Software Development Agency</span>
+          <span className="muted small">© {new Date().getFullYear()} IOMYS — Software Engineering Studio</span>
         </div>
       </div>
     </footer>
