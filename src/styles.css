@@ -2220,3 +2220,25 @@ a:focus-visible .roll__char {
     font-size: 14px;
   }
 }
+
+/* discount next to the struck-out price */
+.plan__price {
+  flex-wrap: wrap;
+}
+.plan__off {
+  align-self: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #c8372d;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+}
+@media (max-width: 760px) {
+  .plan__off {
+    padding: 3px 8px;
+    font-size: 12px;
+  }
+}

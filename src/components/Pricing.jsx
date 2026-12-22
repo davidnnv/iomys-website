@@ -143,6 +143,9 @@ export default function Pricing() {
                           {plan.was} €
                         </s>
                       )}
+                      {plan.was && (
+                        <span className="plan__off">−{Math.round((1 - plan.price / plan.was) * 100)}%</span>
+                      )}
                     </p>
                     <p className="plan__desc">{plan.desc}</p>
                     <a href="#contact" className="plan__cta" onClick={() => choose(plan)}>

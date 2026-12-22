@@ -57,7 +57,7 @@ export const translations = {
     pricing: {
       label: 'Цени',
       title: 'Јасни *цени* за почеток.',
-      sub: 'Божиќни цени: системот за резервации и системот за групни тренинзи сега се 150 € наместо 200 €. Конечната цена зависи од обемот на проектот.',
+      sub: 'Божиќни цени: системот за резервации и системот за групни тренинзи сега се 150 € наместо 200 €, со 25% попуст. Конечната цена зависи од обемот на проектот.',
       from: 'од',
       popular: 'Популарно',
       holiday: 'Божиќна цена',
@@ -193,7 +193,7 @@ export const translations = {
     pricing: {
       label: 'Pricing',
       title: 'Clear *pricing* to start with.',
-      sub: 'Christmas prices: the booking system and the gym group classes system are now €150 instead of €200. The final price depends on the scope of the project.',
+      sub: 'Christmas prices: the booking system and the gym group classes system are now €150 instead of €200, a 25% discount. The final price depends on the scope of the project.',
       from: 'from',
       popular: 'Popular',
       holiday: 'Christmas price',
