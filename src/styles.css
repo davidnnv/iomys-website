@@ -2159,3 +2159,64 @@ a:focus-visible .roll__char {
     overflow: hidden;
   }
 }
+
+/* pricing story on phones: compact cards that fit the screen */
+@media (max-width: 760px) {
+  .pricing__sticky {
+    gap: 18px;
+    padding: 72px 0 24px;
+  }
+  .pricing__sticky .h2 {
+    font-size: 34px;
+  }
+  .pricing__sticky .lead-sm {
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .pricing__side {
+    gap: 8px;
+  }
+  .pslide {
+    width: 74vw;
+  }
+  .pslide .plan {
+    gap: 14px;
+    padding: 20px;
+    border-radius: 12px;
+  }
+  .pslide .plan__tags {
+    margin-bottom: 0;
+  }
+  .pslide .plan__tag {
+    min-height: 24px;
+    padding: 0 10px;
+    font-size: 10px;
+  }
+  .pslide .plan__name {
+    font-size: 18px;
+  }
+  .pslide .plan__price {
+    margin-top: 4px;
+  }
+  .pslide .plan__amount {
+    font-size: 46px;
+  }
+  .pslide .plan__from {
+    font-size: 20px;
+  }
+  .pslide .plan__currency {
+    font-size: 22px;
+  }
+  .pslide .plan__was {
+    font-size: 16px;
+  }
+  .pslide .plan__desc {
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .pslide .plan__cta {
+    min-height: 44px;
+    padding: 0 18px;
+    font-size: 14px;
+  }
+}

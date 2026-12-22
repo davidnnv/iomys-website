@@ -53,11 +53,12 @@ export default function Hero() {
           scrollTrigger: { trigger: ref.current, start: 'top top', end: 'bottom top', scrub: true },
         });
         // Zoom in while scrolling down, out while scrolling back up.
+        const phone = window.innerWidth <= 760; // gentler zoom on small screens
         gsap.fromTo(
           img,
-          { scale: 0.8 },
+          { scale: phone ? 0.92 : 0.8 },
           {
-            scale: 1.2,
+            scale: phone ? 1.06 : 1.2,
             ease: 'none',
             scrollTrigger: { trigger: img, start: 'top bottom', end: 'bottom top', scrub: 0.4 },
           }
