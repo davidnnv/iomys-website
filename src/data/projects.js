@@ -8,7 +8,7 @@ export const PROJECTS = [
     name: 'MAMA & BABY',
     cover: '/images/work/mama-baby.webp',
     bg: '#FBE6EA',
-    url: 'https://mama-baby.onrender.com',
+    url: 'https://mama-baby.iomys.mk',
     type: { mk: 'Мобилна апликација', en: 'Mobile App' },
     desc: {
       mk: 'Дигитален асистент за нови мајки: тракер за бебето, форум, совети и асистент што ги знае податоците за бебето.',
@@ -20,7 +20,7 @@ export const PROJECTS = [
     name: 'Jorgos Mitropetros',
     cover: '/images/work/jorgos.webp',
     bg: '#0B0809',
-    url: 'https://jorgos-mitropetros.onrender.com',
+    url: 'https://jorgos.iomys.mk',
     type: { mk: 'Веб-страница · DJ', en: 'Website · DJ' },
     desc: {
       mk: 'Официјален сајт за DJ и продуцент: 3D винил плоча што реагира на звук, сетови во живо, музички плеер, хронологија на настапи и форма за букинг.',
@@ -32,7 +32,7 @@ export const PROJECTS = [
     name: 'Roster',
     cover: '/images/work/roster.webp',
     bg: '#0E0E10',
-    url: 'https://roster-mk.onrender.com',
+    url: 'https://roster.iomys.mk',
     type: { mk: 'Custom апликација · Веб-страница', en: 'Custom app · Website' },
     desc: {
       mk: 'Софтвер за теретани: членови и членарини, влез со QR код, ормарчиња и каса, апликација за членовите и веб-страница за продажба.',
@@ -44,7 +44,7 @@ export const PROJECTS = [
     name: 'SOLE DISTRICT',
     cover: '/images/work/sole-district.webp',
     bg: '#0A0A0A',
-    url: 'https://sole-district-mk.onrender.com',
+    url: 'https://sole-district.iomys.mk',
     type: { mk: 'Онлајн продавница', en: 'Online store' },
     desc: {
       mk: 'Продавница за патики: Nike, Jordan и New Balance по нарачка, филтри по бренд и големина, кошничка и нарачка во неколку чекори.',
@@ -56,7 +56,7 @@ export const PROJECTS = [
     name: 'Zelenika Beer Garden',
     cover: '/images/work/zelenika.webp',
     bg: '#04120A',
-    url: 'https://zelenika.onrender.com',
+    url: 'https://zelenika.iomys.mk',
     type: { mk: 'Веб апликација · Резервации', en: 'Web App · Table bookings' },
     desc: {
       mk: 'Пивска градина на Средно Водно: 3D приказ на Водно, онлајн резервации на маси и админ панел со push известувања.',
@@ -69,7 +69,7 @@ export const PROJECTS = [
     nameEn: 'Moe Milenice',
     cover: '/images/work/moe-milenice.webp',
     bg: '#F7F1E6',
-    url: 'https://moe-milenice.onrender.com',
+    url: 'https://moe-milenice.iomys.mk',
     type: { mk: 'Веб апликација · Онлајн закажување', en: 'Web App · Online booking' },
     desc: {
       mk: 'Груминг салон во Скопје: онлајн закажување во реално време, админ панел со известувања и 3D анимации.',
