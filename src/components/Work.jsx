@@ -47,13 +47,26 @@ function ProjectCard({ project, index }) {
   );
 }
 
+const FIRST = 5; // projects in the row before "View all projects"
+
 export default function Work() {
   const { t, lang } = useSite();
-  const total = PROJECTS.length;
+  const [all, setAll] = useState(false);
+  const shown = all ? PROJECTS : PROJECTS.slice(0, FIRST);
+  const hidden = PROJECTS.length - shown.length;
+  const total = shown.length;
   const pad = (n) => String(n).padStart(2, '0');
   const [current, setCurrent] = useState(1);
   const [still] = useState(prefersReducedMotion);
   const outer = useRef(null);
+
+  // Show the rest of the projects in the same row; focus the first new one.
+  const showAll = () => {
+    setAll(true);
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      track.current?.querySelectorAll('.wslide')[FIRST]?.querySelector('a, button, [tabindex]')?.focus({ preventScroll: true });
+    }));
+  };
   const track = useRef(null);
   const bar = useRef(null);
 
@@ -130,7 +143,7 @@ export default function Work() {
         box.style.height = '';
       };
     },
-    { scope: outer, dependencies: [lang, still], revertOnUpdate: true }
+    { scope: outer, dependencies: [lang, still, all], revertOnUpdate: true }
   );
 
   return (
@@ -142,17 +155,28 @@ export default function Work() {
               <Rich text={t.work.title} />
             </h2>
             <span className="muted small work__count" aria-hidden="true">
-              {pad(current)} <span className="work__of">/ {pad(total)}</span>
+              {pad(current)} <span className="work__of">/ {pad(PROJECTS.length)}</span>
             </span>
           </div>
 
           <div className="work__rail">
-            <div className="work__track" ref={track}>
-              {PROJECTS.map((p, i) => (
+            <div className="work__track" id="work-track" ref={track}>
+              {shown.map((p, i) => (
                 <div className="wslide" key={p.id}>
                   <ProjectCard project={p} index={i} />
                 </div>
               ))}
+              {hidden > 0 && (
+                <div className="wslide wslide--more">
+                  <button type="button" className="work__morecard" onClick={showAll} aria-controls="work-track">
+                    <span className="work__morecard-count">+{hidden}</span>
+                    <span className="work__morecard-title">{t.work.moreTitle.replace('{n}', hidden)}</span>
+                    <span className="btn btn--outline work__morecard-btn">
+                      {t.work.showAll} <span aria-hidden="true">→</span>
+                    </span>
+                  </button>
+                </div>
+              )}
               <div className="wslide wslide--cta">
                 <a href="#contact" className="work__cta">
                   <span className="work__cta-title">

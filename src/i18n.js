@@ -22,10 +22,11 @@ export const translations = {
       ctaText: 'Кажете ни што ви треба и ќе ви одговориме со идеја и понуда.',
       ctaBtn: 'Ајде да разговараме',
       showAll: 'Види ги сите проекти',
+      moreTitle: 'Уште {n} проекти',
       showLess: 'Прикажи помалку',
     },
 
-    clients: { label: 'Наши клиенти', more: '*100+* други' },
+    clients: { label: 'Некои од нашите клиенти', more: '*100+* други' },
 
     about: {
       label: 'За нас',
@@ -152,10 +153,11 @@ export const translations = {
       ctaText: 'Tell us what you need and we’ll come back with an idea and a quote.',
       ctaBtn: 'Let’s talk',
       showAll: 'View all projects',
+      moreTitle: '{n} more projects',
       showLess: 'Show less',
     },
 
-    clients: { label: 'Our clients', more: '*100+* more' },
+    clients: { label: 'Some of our clients', more: '*100+* more' },
 
     about: {
       label: 'About',

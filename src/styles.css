@@ -1975,3 +1975,57 @@ a:focus-visible .roll__char {
     -webkit-line-clamp: 2;
   }
 }
+
+/* work: "view all projects" card at the end of the short row */
+.wslide--more {
+  display: flex;
+}
+.work__morecard {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 40px;
+  border: 1px dashed var(--sub);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--fg);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.4s ease, background-color 0.4s ease;
+}
+.work__morecard:hover,
+.work__morecard:focus-visible {
+  border-style: solid;
+  border-color: var(--yellow);
+  background: var(--panel);
+}
+.work__morecard-count {
+  font-size: clamp(72px, 7vw, 120px);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--yellow);
+}
+.work__morecard-title {
+  font-size: clamp(26px, 2.6vw, 40px);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+.work__morecard-btn {
+  pointer-events: none;
+}
+.work__morecard:hover .work__morecard-btn {
+  background: var(--yellow);
+  border-color: var(--yellow);
+  color: #111316;
+}
+@media (max-width: 760px) {
+  .work__morecard {
+    padding: 28px;
+  }
+}
