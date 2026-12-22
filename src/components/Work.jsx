@@ -1,13 +1,17 @@
-import { useEffect, useRef, useState } from 'react';
-import { ScrollTrigger } from '../gsap';
+import { useRef, useState } from 'react';
+import { gsap, ScrollTrigger, useGSAP, prefersReducedMotion } from '../gsap';
 import { useSite } from '../SiteContext';
 import { PROJECTS } from '../data/projects';
 import Rich from './Rich';
 
-/** Portfolio grid. Projects come from src/data/projects.js. */
-const FIRST = 4; // projects shown before "View all projects"
-
-function ProjectCard({ project, index, hidden }) {
+/**
+ * Portfolio as a horizontal story (like the "Journey" chapters on the Jorgos
+ * site): the section sticks to the screen and the project cards slide sideways
+ * while you scroll down. Each card swings in from a 3D angle and straightens
+ * out; a bar and counter show progress. Projects come from src/data/projects.js.
+ * With reduced motion it falls back to a plain swipeable row.
+ */
+function ProjectCard({ project, index }) {
   const { t, lang } = useSite();
   const name = lang === 'en' && project.nameEn ? project.nameEn : project.name;
   const live = Boolean(project.url);
@@ -15,13 +19,8 @@ function ProjectCard({ project, index, hidden }) {
   const linkProps = live ? { href: project.url, target: '_blank', rel: 'noreferrer' } : {};
 
   return (
-    <Tag
-      {...linkProps}
-      className={`card${index % 2 === 1 ? ' card--offset' : ''}${live ? '' : ' card--static'}${index >= FIRST ? ' card--more' : ''}`}
-      hidden={hidden}
-      data-reveal
-    >
-      <div className="card__media" style={{ aspectRatio: '4 / 3', background: project.bg }} data-clip>
+    <Tag {...linkProps} className={`card wcard${live ? '' : ' card--static'}`} data-index={index}>
+      <div className="card__media" style={{ aspectRatio: '4 / 3', background: project.bg }}>
         <img className="card__img" src={project.cover} alt={name} loading="lazy" width="1600" height="1200" />
         {live && (
           <span className="card__view" aria-hidden="true">
@@ -49,64 +48,130 @@ function ProjectCard({ project, index, hidden }) {
 }
 
 export default function Work() {
-  const { t } = useSite();
-  const total = String(PROJECTS.length).padStart(2, '0');
-  const [all, setAll] = useState(false);
-  const sectionRef = useRef(null);
-  const hasMore = PROJECTS.length > FIRST;
+  const { t, lang } = useSite();
+  const total = PROJECTS.length;
+  const pad = (n) => String(n).padStart(2, '0');
+  const [current, setCurrent] = useState(1);
+  const [still] = useState(prefersReducedMotion);
+  const outer = useRef(null);
+  const track = useRef(null);
+  const bar = useRef(null);
 
-  // Cards that were hidden get their scroll animations recalculated once they are shown.
-  useEffect(() => {
-    ScrollTrigger.refresh();
-  }, [all]);
+  useGSAP(
+    () => {
+      if (still) return undefined;
+      const el = track.current;
+      const box = outer.current;
+      const shift = () => Math.max(0, el.scrollWidth - window.innerWidth);
+      // The section is as tall as the sideways distance, so scrolling down
+      // through it moves the row from the first card to the last one.
+      const size = () => {
+        box.style.height = `${window.innerHeight + shift()}px`;
+      };
+      size();
 
-  const toggle = () => {
-    if (all) {
-      setAll(false);
-      sectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    } else {
-      setAll(true);
-      // move keyboard focus to the first newly shown project
-      requestAnimationFrame(() => sectionRef.current?.querySelector('.card--more:not([hidden])')?.focus?.({ preventScroll: true }));
-    }
-  };
+      const move = gsap.to(el, {
+        x: () => -shift(),
+        ease: 'none',
+        scrollTrigger: {
+          trigger: box,
+          start: 'top top',
+          end: 'bottom bottom',
+          scrub: 0.6,
+          invalidateOnRefresh: true,
+          onRefreshInit: size,
+          onUpdate: (self) => {
+            if (bar.current) bar.current.style.transform = `scaleX(${self.progress})`;
+            setCurrent(Math.min(total, Math.max(1, Math.round(self.progress * (total - 1)) + 1)));
+          },
+        },
+      });
 
-  const shown = all ? PROJECTS.length : Math.min(FIRST, PROJECTS.length);
+      // Cards (and the closing call to action) swing in from a 3D angle.
+      gsap.utils.toArray('.wslide', el).forEach((card) => {
+        gsap.fromTo(
+          card,
+          { rotateY: -28, rotateX: 6, scale: 0.9, autoAlpha: 0.35 },
+          {
+            rotateY: 0,
+            rotateX: 0,
+            scale: 1,
+            autoAlpha: 1,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: card,
+              containerAnimation: move,
+              start: 'left 100%',
+              end: 'left 55%',
+              scrub: true,
+            },
+          }
+        );
+      });
+
+      // Keyboard users: tabbing to a card that is off to the side scrolls the
+      // page to where that card is in view.
+      const onFocus = (e) => {
+        const card = e.target.closest('.wslide');
+        if (!card || !move.scrollTrigger) return;
+        const st = move.scrollTrigger;
+        const p = Math.min(1, Math.max(0, (card.offsetLeft - window.innerWidth * 0.2) / shift()));
+        const y = st.start + p * (st.end - st.start);
+        if (window.__lenis) window.__lenis.scrollTo(y, { immediate: true });
+        else window.scrollTo(0, y);
+      };
+      el.addEventListener('focusin', onFocus);
+
+      const ro = new ResizeObserver(() => ScrollTrigger.refresh());
+      ro.observe(el);
+      return () => {
+        el.removeEventListener('focusin', onFocus);
+        ro.disconnect();
+        box.style.height = '';
+      };
+    },
+    { scope: outer, dependencies: [lang, still], revertOnUpdate: true }
+  );
 
   return (
-    <section id="work" className="wrap section work" ref={sectionRef}>
-      <div className="section-head" data-reveal>
-        <h2 className="h2">
-          <Rich text={t.work.title} />
-        </h2>
-        <span className="muted small">
-          01 — {String(shown).padStart(2, '0')}
-          {!all && hasMore && <span className="work__of"> / {total}</span>}
-        </span>
-      </div>
+    <section id="work" className="work">
+      <div className={`work__x${still ? ' is-still' : ''}`} ref={outer}>
+        <div className="work__sticky">
+          <div className="wrap section-head work__head">
+            <h2 className="h2">
+              <Rich text={t.work.title} />
+            </h2>
+            <span className="muted small work__count" aria-hidden="true">
+              {pad(current)} <span className="work__of">/ {pad(total)}</span>
+            </span>
+          </div>
 
-      <div className="work__grid" id="work-grid">
-        {PROJECTS.map((p, i) => (
-          <ProjectCard key={p.id} project={p} index={i} hidden={!all && i >= FIRST} />
-        ))}
+          <div className="work__rail">
+            <div className="work__track" ref={track}>
+              {PROJECTS.map((p, i) => (
+                <div className="wslide" key={p.id}>
+                  <ProjectCard project={p} index={i} />
+                </div>
+              ))}
+              <div className="wslide wslide--cta">
+                <a href="#contact" className="work__cta">
+                  <span className="work__cta-title">
+                    <Rich text={t.work.ctaTitle} />
+                  </span>
+                  <span className="work__cta-text">{t.work.ctaText}</span>
+                  <span className="btn btn--solid work__cta-btn">{t.work.ctaBtn} →</span>
+                </a>
+              </div>
+            </div>
+          </div>
 
-        <a href="#contact" className={`work__cta${PROJECTS.length % 2 === 1 ? ' card--offset' : ''}`} hidden={hasMore && !all} data-reveal>
-          <span className="work__cta-title">
-            <Rich text={t.work.ctaTitle} />
-          </span>
-          <span className="work__cta-text">{t.work.ctaText}</span>
-          <span className="btn btn--solid work__cta-btn">{t.work.ctaBtn} →</span>
-        </a>
-      </div>
-
-      {hasMore && (
-        <div className="work__more">
-          <button type="button" className="btn btn--outline work__more-btn" aria-expanded={all} aria-controls="work-grid" onClick={toggle}>
-            {all ? t.work.showLess : t.work.showAll}
-            <span className="work__more-count">{all ? '↑' : `+${PROJECTS.length - FIRST}`}</span>
-          </button>
+          <div className="wrap work__progress" aria-hidden="true">
+            <span className="work__bar">
+              <i ref={bar} />
+            </span>
+          </div>
         </div>
-      )}
+      </div>
     </section>
   );
 }

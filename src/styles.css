@@ -1854,3 +1854,124 @@ a:focus-visible .roll__char {
     justify-self: end;
   }
 }
+
+/* ---------- work: horizontal story ---------- */
+.work {
+  padding-top: 0;
+}
+.work__x {
+  position: relative;
+}
+.work__sticky {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 28px;
+  height: 100vh;
+  height: 100svh;
+  padding: 88px 0 40px;
+  overflow: hidden;
+}
+.work__head {
+  width: 100%;
+  margin-bottom: 0;
+}
+.work__count {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.1em;
+}
+.work__rail {
+  perspective: 1400px;
+}
+.work__track {
+  display: flex;
+  align-items: stretch;
+  gap: 32px;
+  width: max-content;
+  padding-inline: max(40px, calc((100vw - 1360px) / 2 + 40px));
+  will-change: transform;
+}
+.wslide {
+  flex: none;
+  width: min(520px, 36vw, calc((100svh - 330px) * 1.33));
+  transform-origin: 0% 50%;
+  transform-style: preserve-3d;
+}
+.wslide .card {
+  height: 100%;
+}
+.wslide .card__desc {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.wslide--cta {
+  display: flex;
+}
+.wslide--cta .work__cta {
+  flex: 1;
+  min-height: 0;
+}
+.work__progress {
+  width: 100%;
+}
+.work__bar {
+  display: block;
+  height: 2px;
+  background: var(--line);
+  overflow: hidden;
+}
+.work__bar i {
+  display: block;
+  height: 100%;
+  background: var(--yellow);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+/* reduced motion: a plain row you can swipe or scroll sideways */
+.work__x.is-still .work__sticky {
+  position: static;
+  height: auto;
+  padding-block: 120px;
+}
+.work__x.is-still .work__rail {
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+}
+.work__x.is-still .wslide {
+  scroll-snap-align: start;
+}
+.work__x.is-still .work__progress {
+  display: none;
+}
+@media (max-width: 1024px) {
+  .wslide {
+    width: min(460px, 58vw);
+  }
+}
+@media (max-width: 760px) {
+  .work__sticky {
+    gap: 22px;
+    padding: 76px 0 28px;
+  }
+  .work__track {
+    gap: 16px;
+    padding-inline: 20px;
+  }
+  .wslide {
+    width: 82vw;
+  }
+  .wslide .card {
+    gap: 14px;
+  }
+  .wslide .card__meta {
+    flex-direction: column;
+    gap: 4px;
+  }
+  .wslide .card__desc {
+    -webkit-line-clamp: 2;
+  }
+}
