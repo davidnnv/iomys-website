@@ -30,9 +30,9 @@ export default function Pricing() {
 
       <div className="pricing__grid">
         {p.plans.map((plan, i) => (
-          <article key={plan.id} className={`plan${plan.from ? ' plan--featured' : ''}`} data-reveal>
+          <article key={plan.id} className={`plan${plan.featured ? ' plan--featured' : ''}`} data-reveal>
             <div className="plan__top">
-              <span className="plan__num">0{i + 1}</span>
+              <span className="plan__num">{String(i + 1).padStart(2, '0')}</span>
               <h3 className="plan__name">{plan.name}</h3>
             </div>
             <p className="plan__price">

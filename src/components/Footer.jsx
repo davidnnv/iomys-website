@@ -3,12 +3,7 @@ import { CONTACT_EMAIL } from '../i18n';
 import RollText from './RollText';
 import Logo from './Logo';
 
-// Replace the "#" links with your real social profiles.
-const SOCIALS = [
-  ['Instagram', '#'],
-  ['Behance', '#'],
-  ['LinkedIn', '#'],
-];
+const SOCIALS = [['Instagram', 'https://instagram.com/rostermkd']];
 
 export default function Footer() {
   const { t } = useSite();

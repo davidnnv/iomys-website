@@ -5,7 +5,7 @@ import useReveals from './hooks/useReveals';
 import Header from './components/Header';
 import Hero from './components/Hero';
 import Work from './components/Work';
-import ServicesMarquee from './components/ServicesMarquee';
+import ClientsMarquee from './components/ClientsMarquee';
 import About from './components/About';
 import Fig from './components/Fig';
 import Services from './components/Services';
@@ -31,7 +31,7 @@ export default function App() {
       <main id="main">
         <Hero />
         <Work />
-        <ServicesMarquee />
+        <ClientsMarquee />
         <About />
         <Fig />
         <Services />

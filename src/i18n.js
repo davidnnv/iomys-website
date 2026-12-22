@@ -25,11 +25,11 @@ export const translations = {
       showLess: 'Прикажи помалку',
     },
 
-    marquee: ['Мобилни апликации', '*Веб апликации*', 'Бизнис веб-страници', '*Landing страници*'],
+    clients: { label: 'Наши клиенти', more: '*100+* други' },
 
     about: {
       label: 'За нас',
-      text: 'Сме тим од *инженери* и *дизајнери* што гради веб-страници, апликации и дигитални производи на кои бизнисите *можат да се потпрат.*',
+      text: 'Тим од *инженери* и *дизајнери* што гради веб-страници, апликации и дигитални производи на кои бизнисите *можат да се потпрат.*',
       cta: 'Нашиот процес',
     },
 
@@ -61,9 +61,10 @@ export const translations = {
       cta: 'Побарај понуда',
       interest: 'Ме интересира: {plan} ({price}).',
       plans: [
-        { id: 'website', name: 'Веб-страница', price: 200, desc: 'Едноставна веб-страница или landing страница за вашиот бизнис, производ или настан.' },
         { id: 'business', name: 'Бизнис веб-страница', price: 250, desc: 'Веб-страница со повеќе страници за бизнис што сака сериозно онлајн присуство.' },
-        { id: 'app', name: 'Апликација', price: 500, from: true, desc: 'Мобилна или веб апликација по мерка, со најава, база на податоци и функции што ви требаат.' },
+        { id: 'app', name: 'Апликација', price: 500, from: true, featured: true, desc: 'Мобилна или веб апликација по мерка, со најава, база на податоци и функции што ви требаат.' },
+        { id: 'custom', name: 'Custom софтверски програм', price: 980, from: true, desc: 'Програм по мерка за бизниси и администрации: евиденции, документи, корисници со различни улоги и извештаи, сè на едно место.' },
+        { id: 'website', name: 'Веб-страница', price: 200, desc: 'Едноставна веб-страница или landing страница за вашиот бизнис, производ или настан.' },
       ],
     },
 
@@ -137,11 +138,11 @@ export const translations = {
       showLess: 'Show less',
     },
 
-    marquee: ['Mobile Apps', '*Web Apps*', 'Business Websites', '*Landing Pages*'],
+    clients: { label: 'Our clients', more: '*100+* more' },
 
     about: {
       label: 'About',
-      text: 'We’re a team of *engineers* and *designers* building websites, apps and digital products that businesses *can rely on.*',
+      text: 'A team of *engineers* and *designers* building websites, apps and digital products that businesses *can rely on.*',
       cta: 'Our process',
     },
 
@@ -173,9 +174,10 @@ export const translations = {
       cta: 'Get a quote',
       interest: 'I’m interested in: {plan} ({price}).',
       plans: [
-        { id: 'website', name: 'Website', price: 200, desc: 'A simple website or landing page for your business, product or event.' },
         { id: 'business', name: 'Business Website', price: 250, desc: 'A multi-page website for a business that wants a serious online presence.' },
-        { id: 'app', name: 'Application', price: 500, from: true, desc: 'A custom mobile or web app, with sign-in, a database and the features you need.' },
+        { id: 'app', name: 'Application', price: 500, from: true, featured: true, desc: 'A custom mobile or web app, with sign-in, a database and the features you need.' },
+        { id: 'custom', name: 'Custom Software', price: 980, from: true, desc: 'Software built for businesses and administrations: records, documents, users with different roles and reports, all in one place.' },
+        { id: 'website', name: 'Website', price: 200, desc: 'A simple website or landing page for your business, product or event.' },
       ],
     },
 
