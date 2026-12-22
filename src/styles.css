@@ -2107,3 +2107,55 @@ a:focus-visible .roll__char {
     letter-spacing: 0.1em;
   }
 }
+
+/* pricing as a horizontal story (shares the .work__* story layout) */
+.pricing__top {
+  width: 100%;
+  margin-bottom: 0;
+  align-items: flex-end;
+}
+.pricing__side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 14px;
+  max-width: 420px;
+}
+.pricing__side .lead-sm {
+  text-align: left;
+}
+.pslide {
+  flex: none;
+  display: flex;
+  width: min(420px, 30vw);
+  transform-origin: 0% 50%;
+  transform-style: preserve-3d;
+}
+.pslide .plan {
+  flex: 1;
+}
+.pslide .plan:hover {
+  transform: none;
+}
+.work__x.is-still .pslide {
+  scroll-snap-align: start;
+}
+@media (max-width: 1024px) {
+  .pslide {
+    width: min(400px, 50vw);
+  }
+}
+@media (max-width: 760px) {
+  .pslide {
+    width: 82vw;
+  }
+  .pricing__side {
+    align-items: flex-start;
+  }
+  .pricing__sticky .plan__desc {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
