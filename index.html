@@ -23,6 +23,29 @@
         if (t) document.documentElement.dataset.theme = t;
       } catch (e) {}
     </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ProfessionalService",
+        "name": "IOMYS",
+        "alternateName": ["IOMYS — Software Workshop", "IOMYS — Работилница за софтвер"],
+        "url": "https://iomys.mk/",
+        "logo": "https://iomys.mk/apple-touch-icon.png",
+        "image": "https://iomys.mk/images/work/jorgos.webp",
+        "email": "iomysagency@gmail.com",
+        "description": "Software workshop in Skopje, North Macedonia: websites, web apps, mobile apps and custom software for businesses.",
+        "address": { "@type": "PostalAddress", "addressLocality": "Skopje", "addressCountry": "MK" },
+        "areaServed": ["MK", "HR", "Europe"],
+        "knowsLanguage": ["mk", "en"],
+        "priceRange": "€200 – €980+",
+        "makesOffer": [
+          { "@type": "Offer", "price": "200", "priceCurrency": "EUR", "itemOffered": { "@type": "Service", "name": "Website" } },
+          { "@type": "Offer", "price": "250", "priceCurrency": "EUR", "itemOffered": { "@type": "Service", "name": "Business website" } },
+          { "@type": "Offer", "price": "500", "priceCurrency": "EUR", "itemOffered": { "@type": "Service", "name": "Web or mobile application" } },
+          { "@type": "Offer", "price": "980", "priceCurrency": "EUR", "itemOffered": { "@type": "Service", "name": "Custom software for businesses and administrations" } }
+        ]
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>

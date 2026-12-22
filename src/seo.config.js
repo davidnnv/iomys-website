@@ -7,15 +7,15 @@ export const PAGES = {
   en: {
     path: '/',
     locale: 'en_US',
-    title: 'IOMYS — Software Workshop',
-    desc: 'IOMYS is a software workshop from Skopje, North Macedonia. We build digital products for modern businesses: websites, web and mobile apps, UI/UX design.',
+    title: 'IOMYS — Websites, Web & Mobile Apps | Skopje, North Macedonia',
+    desc: 'IOMYS is a software workshop in Skopje, North Macedonia: websites, web apps, mobile apps and custom software for businesses. Websites from €200. Ask for a free quote.',
     og: 'Engineering digital products for modern businesses.',
   },
   mk: {
     path: '/mk/',
     locale: 'mk_MK',
-    title: 'IOMYS — Работилница за софтвер',
-    desc: 'IOMYS е работилница за софтвер од Скопје. Градиме дигитални производи за модерни бизниси: веб-страници, веб и мобилни апликации, UI/UX дизајн.',
+    title: 'IOMYS — Изработка на веб-страници и апликации | Скопје',
+    desc: 'IOMYS е работилница за софтвер од Скопје: изработка на веб-страници, веб апликации, мобилни апликации и софтвер по мерка за бизниси. Веб-страница од 200 €. Побарајте бесплатна понуда.',
     og: 'Градиме дигитални производи за модерни бизниси.',
   },
 };
