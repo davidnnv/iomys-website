@@ -30,7 +30,7 @@ export function SiteProvider({ children }) {
 
   useEffect(() => {
     document.documentElement.lang = lang;
-    document.title = lang === 'mk' ? 'IOMYS — Студио за софтверско инженерство' : 'IOMYS — Software Engineering Studio';
+    document.title = lang === 'mk' ? 'IOMYS — Работилница за софтвер' : 'IOMYS — Software Workshop';
     store('iomys-lang', lang);
   }, [lang]);
 
