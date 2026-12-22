@@ -82,13 +82,13 @@ export const translations = {
     where: {
       label: 'Каде работиме',
       text: 'Базирани сме во Скопје, а работиме со клиенти од целиот свет.',
-      cities: ['Скопје', 'Северна Македонија', 'Европа', 'Целиот свет'],
+      platforms: 'Платформи со кои соработуваме',
       alt: 'Линиски глобус',
     },
 
     contact: {
       label: 'Контакт',
-      title: 'Ајде да го *изградиме* вашиот следен производ.',
+      title: 'Да го *изградиме* вашиот следен производ?',
       sub: 'Кажете ни за вашиот проект и ќе ви одговориме наскоро.',
       direct: 'Или пишете ни директно:',
       name: 'Име',
@@ -110,7 +110,7 @@ export const translations = {
       where: 'Каде работиме',
       city: 'Скопје, Северна Македонија',
       world: 'Работиме со клиенти ширум светот',
-      hello: 'Кажете здраво',
+      hello: 'Контактирајте нè',
       follow: 'Следете нè',
     },
   },
@@ -195,13 +195,13 @@ export const translations = {
     where: {
       label: 'Where we work',
       text: 'Based in Skopje, working with clients all over the world.',
-      cities: ['Skopje', 'North Macedonia', 'Europe', 'Worldwide'],
+      platforms: 'Platforms we work with',
       alt: 'Line-art globe',
     },
 
     contact: {
       label: 'Contact',
-      title: 'Let’s *engineer* your next product.',
+      title: 'Shall we *build* your next product?',
       sub: 'Tell us about your project and we’ll get back to you soon.',
       direct: 'Or email us directly:',
       name: 'Name',
@@ -223,7 +223,7 @@ export const translations = {
       where: 'Where we work',
       city: 'Skopje, North Macedonia',
       world: 'Working with clients worldwide',
-      hello: 'Say hello',
+      hello: 'Contact us',
       follow: 'Follow',
     },
   },
