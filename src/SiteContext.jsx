@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useMemo, useState } from 'react';
 import { translations } from './i18n';
+import { PAGES, langPath, langFromPath } from './seo.config';
 
 const SiteContext = createContext(null);
 
@@ -21,9 +22,24 @@ function store(key, value) {
 
 export function SiteProvider({ children }) {
   const [theme, setTheme] = useState(() => readStored('iomys-theme', 'dark'));
-  // English by default. Only a language the visitor picked with the MK/EN
-  // switch is remembered (new key, so older automatic 'mk' values are ignored).
-  const [lang, setLang] = useState(() => readStored('iomys-lang-choice', 'en'));
+  // Each language has its own address: / English (default), /mk/ Macedonian.
+  // On the plain / address, a visitor who earlier picked Macedonian is moved to /mk/.
+  const [lang, setLang] = useState(() => {
+    const fromPath = langFromPath(window.location.pathname);
+    if (fromPath === 'mk') return 'mk';
+    if (readStored('iomys-lang-choice', 'en') === 'mk') {
+      window.history.replaceState(null, '', langPath('mk') + window.location.hash);
+      return 'mk';
+    }
+    return 'en';
+  });
+
+  // Back/forward between /mk/ and / switches the language too.
+  useEffect(() => {
+    const back = () => setLang(langFromPath(window.location.pathname));
+    window.addEventListener('popstate', back);
+    return () => window.removeEventListener('popstate', back);
+  }, []);
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -32,7 +48,8 @@ export function SiteProvider({ children }) {
 
   useEffect(() => {
     document.documentElement.lang = lang;
-    document.title = lang === 'mk' ? 'IOMYS — Работилница за софтвер' : 'IOMYS — Software Workshop';
+    document.title = PAGES[lang].title;
+    document.querySelector('meta[name="description"]')?.setAttribute('content', PAGES[lang].desc);
   }, [lang]);
 
   const value = useMemo(
@@ -45,6 +62,7 @@ export function SiteProvider({ children }) {
         setLang((v) => {
           const next = v === 'mk' ? 'en' : 'mk';
           store('iomys-lang-choice', next);
+          window.history.pushState(null, '', langPath(next) + window.location.hash);
           return next;
         }),
     }),
