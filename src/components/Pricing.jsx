@@ -30,8 +30,13 @@ export default function Pricing() {
 
       <div className="pricing__grid">
         {p.plans.map((plan, i) => (
-          <article key={plan.id} className={`plan${plan.featured ? ' plan--featured' : ''}`} data-reveal>
+          <article key={plan.id} className={`plan${plan.popular ? ' plan--featured' : ''}`} data-reveal>
             <div className="plan__top">
+              {/* Always rendered (empty too) so the plan names line up across cards. */}
+              <div className={`plan__tags${plan.popular || plan.holiday ? '' : ' is-empty'}`}>
+                {plan.popular && <span className="plan__tag plan__tag--popular">★ {p.popular}</span>}
+                {plan.holiday && <span className="plan__tag plan__tag--holiday">{p.holiday}</span>}
+              </div>
               <span className="plan__num">{String(i + 1).padStart(2, '0')}</span>
               <h3 className="plan__name">{plan.name}</h3>
             </div>
@@ -39,6 +44,12 @@ export default function Pricing() {
               {plan.from && <span className="plan__from">{p.from}</span>}
               <span className="plan__amount">{plan.price}</span>
               <span className="plan__currency">€{plan.from ? '+' : ''}</span>
+              {plan.was && (
+                <s className="plan__was">
+                  <span className="sr-only">{p.was}: </span>
+                  {plan.was} €
+                </s>
+              )}
             </p>
             <p className="plan__desc">{plan.desc}</p>
             <a href="#contact" className="plan__cta" onClick={() => choose(plan)}>
