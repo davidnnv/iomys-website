@@ -14,7 +14,7 @@ export const translations = {
     },
 
     work: {
-      title: 'Наши *проекти*',
+      title: 'Неколку од нашите *проекти*',
       open: 'Отвори',
       live: 'Види во живо',
       soon: 'Наскоро онлајн',
@@ -145,7 +145,7 @@ export const translations = {
     },
 
     work: {
-      title: 'Our *work*',
+      title: 'Some of our *work*',
       open: 'Open',
       live: 'View live',
       soon: 'Online soon',
