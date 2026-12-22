@@ -75,8 +75,11 @@ export default function Hero() {
             <Logo variant="mark" size="100%" />
           </span>
           <p className="eyebrow hero__fade hero__eyebrow">
-            {t.hero.eyebrow}
-            <img src="/images/globe.webp" alt="" className="hero__globe invert-light spin" width="18" height="18" />
+            {t.hero.eyebrow.split(' ').slice(0, -1).join(' ')}{' '}
+            <span className="nowrap">
+              {t.hero.eyebrow.split(' ').pop()}
+              <img src="/images/globe.webp" alt="" className="hero__globe invert-light spin" width="18" height="18" />
+            </span>
           </p>
           <h1 className="hero__title">
             {t.hero.lines.map((line, i) => (
