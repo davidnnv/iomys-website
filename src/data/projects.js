@@ -40,6 +40,18 @@ export const PROJECTS = [
     },
   },
   {
+    id: 'nolmts',
+    name: 'noLMTS',
+    cover: '/images/work/nolmts.webp',
+    bg: '#0D071C',
+    url: 'https://nolmts-zg.onrender.com',
+    type: { mk: 'Веб-страница · 3D', en: 'Website · 3D' },
+    desc: {
+      mk: 'Сајт за теретана во Загреб: 3D неонски знак што го следи глувчето, лебдечки тегови, HR/EN и влез во теретаната со Roster.',
+      en: 'A site for a gym in Zagreb: a 3D neon sign that follows the cursor, floating plates, HR/EN and gym entry with Roster.',
+    },
+  },
+  {
     id: 'sole-district',
     name: 'SOLE DISTRICT',
     cover: '/images/work/sole-district.webp',
